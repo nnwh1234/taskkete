@@ -17,6 +17,15 @@ export default defineEventHandler(async (event) => {
         email: email,
         password: password,
     })
+
+    if (!error) {
+        await setUserSession(event, {
+            user: {
+                email: email,
+            },
+        })
+        return {}
+    }
     //console.log('data',data)
     //console.log('error',error)
     if (error?.message === "Invalid login credentials") {
